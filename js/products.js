@@ -335,7 +335,7 @@ window.JR_PRODUCTS = [
     code: "N50047",
     price: 64858,
     category: "cadenas",
-    image: "assets/productos/cadenas/conjunto cadena tourbillon y dije rosa rococo plata 925.webp",
+    image: "assets/productos/cadenas/conjunto cadena tourbillon y dije rosa rococo plata 925.jpg",
     description: "Anillo de diseño elegante",
     featured: false,
     available: true
@@ -346,7 +346,7 @@ window.JR_PRODUCTS = [
     code: "N50076",
     price: 64858,
     category: "cadenas",
-    image: "assets/productos/cadenas/CONJUNTO CADENA Y DIJE ARBOL DE LA VIDA PLATA 925 Y DETALLE EN DUBLEE.webp",
+    image: "assets/productos/cadenas/CONJUNTO CADENA Y DIJE ARBOL DE LA VIDA PLATA 925 Y DETALLE EN DUBLEE.jpg",
     description: "Anillo de diseño elegante",
     featured: false,
     available: true
@@ -368,7 +368,7 @@ window.JR_PRODUCTS = [
     code: "N50078",
     price: 100358,
     category: "cadenas",
-    image: "assets/productos/cadenas/CONJUNTO CADENA Y DIJE CUADRADO CON FLORES . PLATA 925 Y DETALLES EN DUBLEE.webp",
+    image: "assets/productos/cadenas/CONJUNTO CADENA Y DIJE CUADRADO CON FLORES . PLATA 925 Y DETALLES EN DUBLEE.jpg",
     description: "Anillo de diseño elegante",
     featured: false,
     available: true
@@ -390,7 +390,7 @@ window.JR_PRODUCTS = [
     code: "N50036",
     price: 546700,
     category: "cadenas",
-    image: "assets/productos/cadenas/Conjunto Cadena Singapour y Dije N°15 Oro 18 k.webp",
+    image: "assets/productos/cadenas/Conjunto Cadena Singapour y Dije N°15 Oro 18 k.jpg",
     description: "Anillo de diseño elegante",
     featured: false,
     available: true
@@ -412,7 +412,7 @@ window.JR_PRODUCTS = [
     code: "N50096",
     price: 791295,
     category: "cadenas",
-    image: "assets/productos/cadenas/CONJUNTO CADENA Y SUSANOS MIX. ORO 18 K..webp",
+    image: "assets/productos/cadenas/CONJUNTO CADENA Y SUSANOS MIX. ORO 18 K..jpg",
     description: "Anillo de diseño elegante",
     featured: false,
     available: true
@@ -423,7 +423,7 @@ window.JR_PRODUCTS = [
     code: "N50094",
     price: 781000,
     category: "cadenas",
-    image: "assets/productos/cadenas/CONJUNTO DIJE ROSETA ROSETITA Y CADENA 45 CM ORO 18 K..webp",
+    image: "assets/productos/cadenas/CONJUNTO DIJE ROSETA ROSETITA Y CADENA 45 CM ORO 18 K..jpg",
     description: "Anillo de diseño elegante",
     featured: false,
     available: true
