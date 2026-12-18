@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joyas Refinadas | Joyería fina</title>
+  <meta name="description"
+    content="Joyas Refinadas: joyería y accesorios elegantes. Explorá el catálogo y reservá por WhatsApp.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Joyas Refinadas, ir al inicio">
+        <img src="assets/logo.png" alt="" class="brand-logo" onerror="this.style.display='none'">
+        <span>Joyas Refinadas</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+      </nav>
+
+      <button id="cartOpenBtn" class="cart-button" type="button" aria-label="Abrir carrito de compras">
+        Carrito
+        <span id="cartBadge" class="badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- INICIO / HERO -->
+    <section id="inicio" class="hero section">
+      <div class="container">
+        <div class="hero-media">
+          <img id="heroImage" src="assets/portada.jpg" alt="Joyas Refinadas"
+            onerror="this.style.display='none'; this.parentElement.classList.add('media--empty');">
+        </div>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#catalogo">Ver catálogo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESTACADOS -->
+    <section id="destacados" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Selección</p>
+          <h2>Productos destacados</h2>
+        </div>
+        <div id="featuredGrid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="catalogo" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Colección</p>
+          <h2>Catálogo</h2>
+        </div>
+
+        <div class="catalog-controls">
+          <label class="search-field">
+            <span>Buscar producto</span>
+            <input id="searchInput" type="search" placeholder="Nombre del producto..." autocomplete="off">
+          </label>
+
+          <div id="categoryFilters" class="chip-row" role="group" aria-label="Filtrar por categoría"></div>
+        </div>
+
+        <p id="catalogCount" class="catalog-count"></p>
+        <div id="catalogGrid" class="product-grid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Joyas Refinadas. Todos los derechos reservados.</p>
+      <p>Reservas coordinadas por WhatsApp.</p>
+    </div>
+  </footer>
+
+  <!-- Overlay carrito -->
+  <div id="cartOverlay" class="overlay" hidden></div>
+
+  <!-- Carrito lateral -->
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true" aria-label="Carrito de compras">
+    <div class="drawer-head">
+      <h2>Tu carrito</h2>
+      <button id="cartCloseBtn" class="icon-btn" type="button" aria-label="Cerrar carrito">×</button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Total</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+
+      <button id="checkoutBtn" class="btn btn-primary btn-block" type="button">
+        Reservar por WhatsApp
+      </button>
+
+      <button id="clearCartBtn" class="btn btn-ghost btn-block" type="button">
+        Vaciar carrito
+      </button>
+    </div>
+  </aside>
+
+  <!-- Modal detalle producto -->
+  <div id="productModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <button id="productModalClose" class="icon-btn modal-close" type="button" aria-label="Cerrar detalle">×</button>
+      <div id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
