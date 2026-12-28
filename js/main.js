@@ -20,7 +20,7 @@
     : [];
 
   const state = {
-    category: "all",
+    category: "anillos",
     search: ""
   };
 
@@ -218,16 +218,6 @@
   function renderCategoryFilters() {
     const categories = getCategories();
 
-    const allButton = `
-      <button
-        class="chip ${state.category === "all" ? "is-active" : ""}"
-        type="button"
-        data-category="all"
-      >
-        Todos
-      </button>
-    `;
-
     const categoryButtons = categories
       .map(
         (category) => `
@@ -244,7 +234,7 @@
       )
       .join("");
 
-    categoryFilters.innerHTML = allButton + categoryButtons;
+    categoryFilters.innerHTML = categoryButtons;
   }
 
   function renderCatalog() {
@@ -252,7 +242,7 @@
 
     let list = products.filter((product) => product.available);
 
-    if (state.category !== "all") {
+    if (state.category) {
       list = list.filter(
         (product) => categoryKey(product.category) === state.category
       );
@@ -282,7 +272,7 @@
   }
 
   function setCategory(category) {
-    state.category = category || "all";
+    state.category = category || "anillos";
     renderCategoryFilters();
     renderCatalog();
   }
@@ -355,7 +345,6 @@
     productModal.hidden = false;
     document.body.classList.add("no-scroll");
 
-    // Zoom toggle
     const zoomBtn = $("#zoomBtn");
     const detailMedia = $("#detailMedia");
 
@@ -557,13 +546,11 @@
   }
 
   function bindEvents() {
-    // Búsqueda
     searchInput.addEventListener("input", (event) => {
       state.search = event.target.value;
       renderCatalog();
     });
 
-    // Filtros de categoría del catálogo
     categoryFilters.addEventListener("click", (event) => {
       const button = event.target.closest("button[data-category]");
 
@@ -574,7 +561,6 @@
       setCategory(button.dataset.category);
     });
 
-    // Acciones sobre productos: agregar / ver detalle
     document.addEventListener("click", (event) => {
       const actionElement = event.target.closest("[data-action]");
 
@@ -593,7 +579,6 @@
         }
       }
 
-      // Cantidad en modal detalle
       const qtyButton = event.target.closest("[data-qty]");
 
       if (qtyButton) {
@@ -609,7 +594,6 @@
         return;
       }
 
-      // Agregar desde modal detalle
       const detailAddBtn = event.target.closest("#detailAddBtn");
 
       if (detailAddBtn) {
@@ -621,12 +605,10 @@
       }
     });
 
-    // Carrito: abrir / cerrar
     cartOpenBtn.addEventListener("click", openCart);
     cartCloseBtn.addEventListener("click", closeCart);
     cartOverlay.addEventListener("click", closeCart);
 
-    // Carrito: acciones internas
     cartItems.addEventListener("click", (event) => {
       const goCatalog = event.target.closest("#cartGoCatalog");
 
@@ -675,7 +657,6 @@
 
     checkoutBtn.addEventListener("click", checkoutWhatsApp);
 
-    // Modal detalle: cerrar
     productModalClose.addEventListener("click", closeProductModal);
 
     productModal.addEventListener("click", (event) => {
@@ -684,7 +665,6 @@
       }
     });
 
-    // Escape
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") {
         return;
@@ -699,7 +679,6 @@
       }
     });
 
-    // Actualización global del carrito
     document.addEventListener("cart:updated", () => {
       updateCartBadge();
       renderCart();
@@ -712,6 +691,17 @@
     if (yearElement) {
       yearElement.textContent = String(new Date().getFullYear());
     }
+
+    const categories = getCategories();
+    const hasAnillos = categories.some(
+      (category) => category.key === "anillos"
+    );
+
+    state.category = hasAnillos
+      ? "anillos"
+      : categories[0]
+        ? categories[0].key
+        : "anillos";
 
     renderFeatured();
     renderCategoryFilters();
