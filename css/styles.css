@@ -68,14 +68,12 @@ button {
   display: none !important;
 }
 
-/* Focus visible accesible y coherente */
 :focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
-/* Scrollbar fina y oscura */
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(200, 169, 110, 0.35) transparent;
@@ -364,6 +362,11 @@ button {
   display: block;
 }
 
+.hero-media picture {
+  display: block;
+  width: 100%;
+}
+
 .hero-media img {
   width: 100%;
   height: auto;
@@ -588,12 +591,6 @@ button {
   font-weight: 700;
 }
 
-.catalog-count {
-  margin: 0 0 1rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
 /* ============================
    EMPTY STATE
    ============================ */
@@ -611,6 +608,63 @@ button {
 
 .empty-state p {
   margin: 0;
+}
+
+/* ============================
+   CONSULTA PERSONALIZADA
+   ============================ */
+.custom-request {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.custom-request-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: clamp(1.75rem, 5vw, 3rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at top right, rgba(200, 169, 110, 0.12), transparent 22rem),
+    var(--surface);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.custom-request-card h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.custom-request-text {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.custom-request-text strong {
+  color: var(--gold-soft);
+  font-weight: 700;
+}
+
+.custom-request-tagline {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--gold-soft);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+.custom-request-btn {
+  margin-top: 0.25rem;
 }
 
 /* ============================
@@ -1117,8 +1171,32 @@ button {
     white-space: nowrap;
   }
 
+  /* ===== HERO VERTICAL EN CELULAR (completo, sin cortes) ===== */
+  .hero-media {
+    height: auto;
+    display: block;
+    background: #000;
+  }
+
+  .hero-media img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  /* El botón va debajo de la imagen, no encima */
   .hero-cta {
-    bottom: 1.25rem;
+    position: static;
+    transform: none;
+    padding: 1rem 0 0.5rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Sin overlay en mobile porque el botón ya no está sobre la imagen */
+  .hero-media::before {
+    display: none;
   }
 
   .catalog-controls {
@@ -1139,12 +1217,28 @@ button {
     justify-content: center;
   }
 
-  .catalog-count {
+  .empty-state {
     text-align: center;
   }
 
-  .empty-state {
-    text-align: center;
+  /* ===== CONSULTA PERSONALIZADA EN CELULAR ===== */
+  .custom-request {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .custom-request-card {
+    padding: 1.5rem 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .custom-request-text {
+    font-size: 0.94rem;
+  }
+
+  .custom-request-btn {
+    width: 100%;
+    max-width: 320px;
   }
 
   .modal-panel {

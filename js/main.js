@@ -536,6 +536,26 @@
     window.open(url, "_blank", "noopener");
   }
 
+  function setupCustomRequestLink() {
+    const btn = $("#customWhatsAppBtn");
+
+    if (!btn) {
+      return;
+    }
+
+    const number = String(config.whatsappNumber || "").replace(/\D/g, "");
+
+    if (!number) {
+      return;
+    }
+
+    const message = encodeURIComponent(
+      "Hola Joyas Refinadas, quiero consultar por un diseño personalizado."
+    );
+
+    btn.href = `https://wa.me/${number}?text=${message}`;
+  }
+
   function bindEvents() {
     // Búsqueda
     searchInput.addEventListener("input", (event) => {
@@ -698,6 +718,7 @@
     renderCatalog();
     renderCart();
     updateCartBadge();
+    setupCustomRequestLink();
     bindEvents();
   }
 

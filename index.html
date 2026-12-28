@@ -36,8 +36,19 @@
     <!-- INICIO / HERO -->
     <section id="inicio" class="hero section">
       <div class="hero-media">
-        <img id="heroImage" src="image_c0f1ed3b.jpg" alt="Joyas Refinadas"
-          onerror="this.style.display='none'; this.parentElement.classList.add('media--empty');">
+        <picture>
+          <source
+            media="(max-width: 720px)"
+            srcset="image_47e3ee941.jpg"
+            type="image/jpeg"
+          >
+          <img
+            id="heroImage"
+            src="image_c0f1ed3b.jpg"
+            alt="Joyas Refinadas"
+            onerror="this.style.display='none'; this.parentElement.classList.add('media--empty');"
+          >
+        </picture>
       </div>
 
       <div class="hero-cta">
@@ -77,6 +88,40 @@
       </div>
     </section>
 
+        <!-- CONSULTA PERSONALIZADA -->
+    <section id="personalizada" class="section custom-request">
+      <div class="container">
+        <div class="custom-request-card">
+          <p class="eyebrow">Diseño a medida</p>
+          <h2>¿Buscás una joya especial?</h2>
+
+          <p class="custom-request-text">
+            Si no encontrás en nuestro catálogo ese anillo, alianza, cadena o
+            diseño que tenés en mente, <strong>¡podemos hacerlo realidad!</strong>
+          </p>
+
+          <p class="custom-request-text">
+            Consultanos por WhatsApp y juntos hacemos tu idea realidad, con el
+            trabajo de nuestro orfebre.
+          </p>
+
+          <p class="custom-request-tagline">
+            Tu idea, nuestra dedicación. Una joya única para vos.
+          </p>
+
+          <a
+            class="btn btn-primary custom-request-btn"
+            id="customWhatsAppBtn"
+            href="#"
+            target="_blank"
+            rel="noopener"
+          >
+            Consultar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+    
   </main>
 
   <footer class="site-footer">
