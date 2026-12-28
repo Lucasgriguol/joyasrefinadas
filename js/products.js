@@ -7,7 +7,7 @@ window.JR_PRODUCTS = [
     category: "anillos",
     image: "assets/productos/anillos/Anillo Corazon Plata 925.webp",
     description: "Anillo de diseño elegante",
-    featured: true,
+    featured: false,
     available: true
   },
   {
@@ -18,7 +18,7 @@ window.JR_PRODUCTS = [
     category: "anillos",
     image: "assets/productos/anillos/Anillo Luna Y Estrella Chico Plata 925.webp",
     description: "Anillo de diseño elegante",
-    featured: true,
+    featured: false,
     available: true
   },
   {
@@ -29,7 +29,7 @@ window.JR_PRODUCTS = [
     category: "anillos",
     image: "assets/productos/anillos/ANILLO MEDIO SIN FIN. PLATA 925.webp",
     description: "Anillo de diseño elegante",
-    featured: true,
+    featured: false,
     available: true
   },
   {
@@ -95,7 +95,7 @@ window.JR_PRODUCTS = [
     category: "anillos",
     image: "assets/productos/anillos/ANILLO ROSETA GRANDE CON CUBIC BLANCO PLATA 925..webp",
     description: "Anillo de diseño elegante",
-    featured: false,
+    featured: true,
     available: true
   },
   {
@@ -150,7 +150,7 @@ window.JR_PRODUCTS = [
     category: "anillos",
     image: "assets/productos/anillos/Anillo Corazon Oro 18 kl 1 grs.webp",
     description: "Anillo de diseño elegante",
-    featured: false,
+    featured: true,
     available: true
   },
   {
@@ -227,7 +227,7 @@ window.JR_PRODUCTS = [
     category: "anillos",
     image: "assets/productos/anillos/Anillo solitario 6 grifas ORO 18kl.webp",
     description: "Anillo de diseño elegante",
-    featured: false,
+    featured: true,
     available: true
   },
   {

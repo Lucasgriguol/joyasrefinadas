@@ -40,7 +40,6 @@
   const featuredGrid = $("#featuredGrid");
   const categoryFilters = $("#categoryFilters");
   const catalogGrid = $("#catalogGrid");
-  const catalogCount = $("#catalogCount");
   const searchInput = $("#searchInput");
 
   const cartOpenBtn = $("#cartOpenBtn");
@@ -265,10 +264,6 @@
       );
     }
 
-    catalogCount.textContent = `${list.length} ${
-      list.length === 1 ? "producto" : "productos"
-    }`;
-
     if (list.length) {
       catalogGrid.innerHTML = list.map(productCard).join("");
       return;
@@ -309,8 +304,16 @@
 
     productModalContent.innerHTML = `
       <div class="detail-grid">
-        <div class="detail-media media">
+        <div class="detail-media media" id="detailMedia">
           ${mediaContent(product, product.name, false)}
+          <button
+            type="button"
+            class="zoom-btn"
+            id="zoomBtn"
+            aria-label="Ampliar imagen"
+          >
+            <span class="zoom-icon" aria-hidden="true">⤢</span>
+          </button>
         </div>
 
         <div class="detail-info">
@@ -351,6 +354,21 @@
 
     productModal.hidden = false;
     document.body.classList.add("no-scroll");
+
+    // Zoom toggle
+    const zoomBtn = $("#zoomBtn");
+    const detailMedia = $("#detailMedia");
+
+    if (zoomBtn && detailMedia) {
+      zoomBtn.addEventListener("click", () => {
+        const isZoomed = detailMedia.classList.toggle("is-zoomed");
+        zoomBtn.setAttribute(
+          "aria-label",
+          isZoomed ? "Reducir imagen" : "Ampliar imagen"
+        );
+        zoomBtn.querySelector(".zoom-icon").textContent = isZoomed ? "⤡" : "⤢";
+      });
+    }
   }
 
   function closeProductModal() {
@@ -685,86 +703,3 @@
 
   init();
 })();
-function openProductModal(id) {
-  const product = products.find(
-    (candidate) => String(candidate.id) === String(id)
-  );
-
-  if (!product) {
-    return;
-  }
-
-  const code = product.code
-    ? `<p class="detail-code">Código: <strong>${escapeHtml(
-        product.code
-      )}</strong></p>`
-    : "";
-
-  productModalContent.innerHTML = `
-    <div class="detail-grid">
-      <div class="detail-media media" id="detailMedia">
-        ${mediaContent(product, product.name, false)}
-        <button
-          type="button"
-          class="zoom-btn"
-          id="zoomBtn"
-          aria-label="Ampliar imagen"
-        >
-          <span class="zoom-icon" aria-hidden="true">⤢</span>
-        </button>
-      </div>
-
-      <div class="detail-info">
-        <p class="eyebrow">${escapeHtml(categoryLabel(product.category))}</p>
-        ${code}
-        <h2 id="productModalTitle">${escapeHtml(product.name)}</h2>
-        <p class="detail-price">${formatMoney(product.price)}</p>
-        <p class="detail-desc">
-          ${escapeHtml(product.description || "Sin descripción disponible.")}
-        </p>
-
-        <div class="qty-row">
-          <label for="detailQty">Cantidad</label>
-          <div class="qty-control">
-            <button type="button" data-qty="-1" aria-label="Restar cantidad">−</button>
-            <input
-              id="detailQty"
-              type="number"
-              min="1"
-              value="1"
-              inputmode="numeric"
-            >
-            <button type="button" data-qty="1" aria-label="Sumar cantidad">+</button>
-          </div>
-        </div>
-
-        <button
-          id="detailAddBtn"
-          class="btn btn-primary btn-block"
-          type="button"
-          data-id="${escapeHtml(product.id)}"
-        >
-          Agregar al carrito
-        </button>
-      </div>
-    </div>
-  `;
-
-  productModal.hidden = false;
-  document.body.classList.add("no-scroll");
-
-  // Zoom toggle
-  const zoomBtn = $("#zoomBtn");
-  const detailMedia = $("#detailMedia");
-
-  if (zoomBtn && detailMedia) {
-    zoomBtn.addEventListener("click", () => {
-      const isZoomed = detailMedia.classList.toggle("is-zoomed");
-      zoomBtn.setAttribute(
-        "aria-label",
-        isZoomed ? "Reducir imagen" : "Ampliar imagen"
-      );
-      zoomBtn.querySelector(".zoom-icon").textContent = isZoomed ? "⤡" : "⤢";
-    });
-  }
-}
